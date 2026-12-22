@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EFE3"/><stop offset="1" stop-color="#EAD9C2"/></linearGradient></defs>
+<rect width="700" height="700" fill="url(#g)"/>
+<circle cx="350" cy="360" r="235" fill="#FFFFFF" fill-opacity="0.45"/>
+<circle cx="350" cy="360" r="235" fill="none" stroke="#8A6D3B" stroke-opacity="0.25" stroke-width="3"/>
+<g stroke="#8A6D3B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M215 420 v-70 a135 135 0 0 1 270 0 v70"/><rect x="185" y="395" width="72" height="130" rx="32" fill="#8A6D3B" fill-opacity="0.18"/><rect x="443" y="395" width="72" height="130" rx="32" fill="#8A6D3B" fill-opacity="0.18"/><path d="M480 525 q0 55 -85 55"/><circle cx="380" cy="580" r="10" fill="#8A6D3B"/></g>
+<text x="350" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" letter-spacing="6" fill="#8A6D3B" font-weight="700">ELECTRONICS</text>
+<text x="350" y="612" text-anchor="middle" font-family="Arial, sans-serif" font-size="37" fill="#3B2A20" font-weight="700"><tspan x="350" dy="0">Wireless Earbuds Pro</tspan></text>
+<text x="350" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" letter-spacing="4" fill="#8A6D3B">AL RIFAI MARKET</text>
+</svg>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Al Rifai Market | الرفاعي ماركت</title>
+    <meta name="description" content="الرفاعي ماركت — متجر إلكتروني للعطور والإلكترونيات والهواتف والإكسسوارات والملابس، مع تسجيل دخول ودفع عبر Pi Network. Al Rifai Market: shop perfumes, electronics, phones, accessories and clothing, pay with Pi.">
+    <meta name="theme-color" content="#5e272b">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Al Rifai Market | الرفاعي ماركت">
+    <meta property="og:description" content="تسوّق العطور والإلكترونيات والهواتف والإكسسوارات والملابس وادفع بـ Pi. Shop and pay with Pi.">
+    <meta property="og:url" content="https://gorgeous-concha-e4cd3d.netlify.app/">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css?v=42">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+    <div class="common-overlay" id="commonOverlay" onclick="closeAllSheets()"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="brand">
+                    <div class="brand-logo">AR</div>
+                    <div class="brand-text">
+                        <h1>Al Rifai <span class="highlight">Market</span></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="lang-switch" onclick="toggleLang()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="headerLang">AR</span>
+                </div>
+                <button class="cart-btn" onclick="showTab('cart')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <div id="cartCount" class="cart-badge hidden">0</div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="mainContent">
+            <!-- Dynamic Views Loaded Here -->
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="showTab('home')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span data-i18n="home">Home</span>
+        </div>
+        <div class="nav-item" id="nav-categories" onclick="showTab('categories')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span data-i18n="categories">Categories</span>
+        </div>
+        <div class="nav-item" id="nav-search" onclick="showTab('search')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span data-i18n="search">Search</span>
+        </div>
+        <div class="nav-item" id="nav-account" onclick="showTab('account')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span data-i18n="account">Account</span>
+        </div>
+        <div class="nav-item" id="nav-more" onclick="showTab('more')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            <span data-i18n="more">More</span>
+        </div>
+    </nav>
+
+    <!-- Bottom Sheets -->
+    <div class="bottom-sheet" id="cartSheet">
+        <div class="sheet-header">
+            <h2 class="sheet-title" data-i18n="cart">Cart</h2>
+            <button class="close-sheet" onclick="closeAllSheets()">×</button>
+        </div>
+        <div id="cartContent"></div>
+        <div id="cartFooter" class="hidden">
+            <div class="cart-total-row">
+                <span data-i18n="total">Total</span>
+                <span id="cartTotal">π 0.00</span>
+            </div>
+            <button class="btn-main" onclick="openCheckout()" data-i18n="checkout">Checkout</button>
+        </div>
+    </div>
+
+    <div class="bottom-sheet" id="checkoutSheet">
+        <div class="sheet-header">
+            <h2 class="sheet-title" data-i18n="shippingInfo">Shipping Info</h2>
+            <button class="close-sheet" onclick="closeAllSheets()">×</button>
+        </div>
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+            <div class="form-group"><label data-i18n="fullName">Full Name</label><input type="text" id="shipName" required></div>
+            <div class="form-group"><label data-i18n="phone">Phone Number</label><input type="tel" id="shipPhone" required></div>
+            <div class="form-group"><label data-i18n="address">Address</label><textarea id="shipAddress" required></textarea></div>
+            <div class="form-group"><label data-i18n="city">City</label><input type="text" id="shipCity" required></div>
+            <p style="font-size:13px;line-height:1.7;text-align:center;margin:8px 0;">نسخة تجريبية على Pi Testnet: الدفع بـ Test-Pi بدون قيمة حقيقية ولا يتم شحن أي منتج.<br>Pi Testnet demo: payment is in Test-Pi with no real value and no product is shipped.</p>
+            <button type="submit" class="btn-main"><span data-i18n="confirmPayment">Confirm & Pay with</span> <span class="pi-sym">π</span></button>
+        </form>
+    </div>
+
+    <div class="bottom-sheet" id="productDetailSheet">
+        <div class="sheet-header">
+            <h2 class="sheet-title" id="detailTitle">Product</h2>
+            <button class="close-sheet" onclick="closeAllSheets()">×</button>
+        </div>
+        <div id="productDetailContent"></div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="adminPinModal" class="admin-pin-modal hidden">
+        <div class="pin-card">
+            <div class="pin-icon">🔒</div>
+            <p>AL RIFAI MARKET</p>
+            <h2>Admin Dashboard</h2>
+            <p class="pin-hint">Enter PIN</p>
+            <div class="pin-input-container">
+                <input type="password" id="adminPinInput" inputmode="numeric" autocomplete="off" placeholder="••••">
+                <button type="button" class="pin-toggle-btn" onclick="togglePinVisibility()" aria-label="Show PIN">👁️</button>
+            </div>
+            <button class="btn-main" onclick="verifyAdminPin()">Verify PIN</button>
+            <button class="btn-text" onclick="closeAdminPin()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard hidden">
+        <div class="admin-header">
+            <div class="admin-brand">
+                <p>AL RIFAI MARKET</p>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <button class="btn-logout-admin" onclick="logoutAdmin()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Logout
+            </button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('orders', this)">
+                <span class="tab-icon">👜</span> Active Orders (<span id="activeOrdersCount">0</span>)
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('archive', this)">
+                <span class="tab-icon">📦</span> Order Archive (<span id="archiveOrdersCount">0</span>)
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('products', this)">
+                <span class="tab-icon">📝</span> Manage Products (<span id="manageProductsCount">50</span>)
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('security', this)">
+                <span class="tab-icon">🔑</span> Security Settings
+            </button>
+        </div>
+
+        <div id="adminTabContent" class="admin-tab-content">
+            <!-- Dynamic Admin Content -->
+        </div>
+    </div>
+
+    <!-- Product Edit Modal -->
+    <div id="productEditModal" class="modal-overlay hidden">
+        <div class="premium-modal">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Add/Edit Product</h3>
+                <button class="close-modal" onclick="closeProductEditModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="productEditForm" novalidate onsubmit="saveProduct(event)">
+                    <input type="hidden" id="editProductId">
+                    <div class="form-group"><label>Category</label>
+                        <select id="editProductCat" required>
+                            <option value="perfumes">Perfumes</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="phones">Phones</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="clothes">Clothing</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Name (AR)</label><input type="text" id="editProductNameAr"></div>
+                    <div class="form-group"><label>Name (EN)</label><input type="text" id="editProductNameEn"></div>
+                    <div class="form-group"><label>Price (π)</label><input type="number" step="0.01" min="0.01" id="editProductPrice"></div>
+                    <div class="form-group image-upload-group">
+                        <label data-i18n="productImage">Product Image</label>
+                        <input type="hidden" id="editProductImg">
+                        <input type="file" id="editProductImageFile" accept="image/*" onchange="handleProductImageFile(this)">
+                        <small class="image-upload-hint" data-i18n="imageUploadHint">Choose an image from your phone or computer</small>
+                        <div class="product-image-preview-wrap">
+                            <img id="editProductImagePreview" class="product-image-preview hidden" alt="Product preview">
+                            <span id="editProductImagePlaceholder" class="product-image-placeholder" data-i18n="imagePreview">Image preview</span>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Description (AR)</label><textarea id="editProductDescAr"></textarea></div>
+                    <div class="form-group"><label>Description (EN)</label><textarea id="editProductDescEn"></textarea></div>
+                    <button type="button" class="btn-main" data-i18n="saveProduct" onclick="saveProduct(event)">Save Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modals (Privacy, Terms, About) -->
+    <div id="infoModal" class="modal-overlay hidden">
+        <div class="premium-modal">
+            <div class="modal-header">
+                <h3 id="infoModalTitle">Info</h3>
+                <button class="close-modal" onclick="closeInfoModal()">✕</button>
+            </div>
+            <div class="modal-body" id="infoModalBody" style="line-height: 1.8; color: #444;">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Country Selection Sheet -->
+    <div class="bottom-sheet" id="countrySheet">
+        <div class="sheet-header">
+            <h2 class="sheet-title" data-i18n="country">Change Country</h2>
+            <button class="close-sheet" onclick="closeAllSheets()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="more-item" onclick="selectCountry('egypt')">
+                <div class="more-item-left">🇪🇬 <span data-i18n="egypt">Egypt</span></div>
+                <div class="more-item-right" id="check-egypt"></div>
+            </div>
+            <div class="more-item" onclick="selectCountry('kuwait')">
+                <div class="more-item-left">🇰🇼 <span data-i18n="kuwait">Kuwait</span></div>
+                <div class="more-item-right" id="check-kuwait"></div>
+            </div>
+            <div class="more-item" onclick="selectCountry('uae')">
+                <div class="more-item-left">🇦🇪 <span data-i18n="uae">UAE</span></div>
+                <div class="more-item-right" id="check-uae"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- New Order Notification -->
+    <div id="newOrderNotification" class="new-order-notification hidden" role="alert" aria-live="assertive">
+        <div class="new-order-notification-icon">🔔</div>
+        <div class="new-order-notification-content">
+            <strong data-i18n="newOrderReceived">طلب جديد وصل</strong>
+            <span id="newOrderNotificationText"></span>
+        </div>
+        <button class="new-order-notification-close" onclick="closeNewOrderNotification()" aria-label="Close">×</button>
+        <button class="btn-notification-view" onclick="openOrderFromNotification()" data-i18n="viewOrder">عرض الطلب</button>
+    </div>
+
+    <div class="toast" id="mainToast"></div>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <script src="app.js?v=46"></script>
+</body>
+</html>

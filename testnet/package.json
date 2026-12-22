@@ -1,0 +1,9 @@
+{
+  "name": "alrifai-market",
+  "version": "1.0.0",
+  "dependencies": {
+    "@netlify/blobs": "^9.0.0",
+    "axios": "^1.6.0",
+    "pi-backend": "^0.1.3"
+  }
+}
