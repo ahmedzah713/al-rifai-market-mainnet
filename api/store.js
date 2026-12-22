@@ -76,7 +76,10 @@ async function openStore() {
       const { blobs } = await list({ prefix: STATE_PATH, token });
       const blob = blobs.find(b => b.pathname === STATE_PATH);
       if (!blob) return null;
-      const response = await fetch(blob.downloadUrl || blob.url, { cache: 'no-store' });
+      const response = await fetch(blob.downloadUrl || blob.url, {
+        cache: 'no-store',
+        headers: { Authorization: `Bearer ${token}` }
+      });
       if (!response.ok) return null;
       return response.json();
     },
@@ -87,7 +90,7 @@ async function openStore() {
         throw error;
       }
       await put(STATE_PATH, value, {
-        access: 'public',
+        access: 'private',
         addRandomSuffix: false,
         allowOverwrite: true,
         contentType: 'application/json',
