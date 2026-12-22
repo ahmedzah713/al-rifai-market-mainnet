@@ -8,3 +8,4 @@ One repository, two deployments:
 Each folder carries its own `validation-key.txt`, backend functions and
 environment variables. Secrets live only in the hosting dashboards, never
 in this repository. A push to `main` redeploys both apps.
+
