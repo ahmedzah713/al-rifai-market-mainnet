@@ -12,7 +12,7 @@ const TRANSLATIONS = {
         login: 'تسجيل الدخول بـ Pi', register: 'إنشاء حساب', registerTitle: 'إنشاء حساب جديد', registerDesc: 'أنشئ ملفك لمتابعة طلباتك وتفضيلاتك', email: 'البريد الإلكتروني', password: 'كلمة المرور', createAccount: 'إنشاء الحساب', alreadyHaveAccount: 'لديك حساب بالفعل؟ تسجيل الدخول', logout: 'تسجيل الخروج',
         terms: 'شروط الاستخدام', privacy: 'سياسة الخصوصية', about: 'من نحن', support: 'الدعم الفني', country: 'تغيير الدولة', language: 'اللغة', adminDashboard: 'لوحة تحكم المدير', continueShopping: 'متابعة التسوق ←', searchResult: 'نتائج البحث عن: ', noOrders: 'لا توجد طلبات حالية.',
         adminProducts: 'إدارة المنتجات', adminSecurity: 'تغيير الرقم السري', save: 'حفظ', cancel: 'إلغاء', addNewProduct: 'إضافة منتج جديد', editProduct: 'تعديل المنتج', deleteProduct: 'حذف المنتج', deleteOrder: 'حذف الطلب', archiveOrder: 'نقل إلى الأرشيف', productSaved: 'تم حفظ المنتج وتحديثه فوراً', productDeleted: 'تم حذف المنتج وتحديث القائمة', orderDeleted: 'تم حذف الطلب من السجل', imageRequired: 'اختر صورة من جهازك أولاً', pinUpdated: 'تم تغيير الرقم السري بنجاح', wrongPin: 'الرقم السري غير صحيح',
-        egypt: 'مصر', kuwait: 'الكويت', uae: 'الإمارات', productImage: 'صورة المنتج', imageUploadHint: 'اختر صورة من الهاتف أو الكمبيوتر', imagePreview: 'معاينة الصورة', saveProduct: 'حفظ المنتج', printOrder: 'طباعة الطلب', exportPDF: 'تصدير التقرير PDF', reportTitle: 'تقرير طلبات Al Rifai Market', adminAccessDenied: 'هذا الحساب غير مصرح له بدخول لوحة المدير', newOrderReceived: 'طلب جديد وصل', viewOrder: 'عرض الطلب', liveMonitoring: 'مراقبة مباشرة', liveMonitoringPaused: 'المراقبة متوقفة', enableSound: 'تفعيل الصوت', soundEnabled: 'الصوت مفعل', invoiceOpened: 'تم فتح الفاتورة في تبويب جديد — يمكنك طباعتها أو حفظها', popupBlocked: 'تعذر فتح تبويب المعاينة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى'
+        egypt: 'مصر', kuwait: 'الكويت', uae: 'الإمارات', deliveryCountry: 'دولة التوصيل', outOfStock: 'نفدت الكمية', stock: 'المخزون', orderStatus: 'حالة الطلب', productImage: 'صورة المنتج', imageUploadHint: 'اختر صورة من الهاتف أو الكمبيوتر', imagePreview: 'معاينة الصورة', saveProduct: 'حفظ المنتج', printOrder: 'طباعة الطلب', exportPDF: 'تصدير التقرير PDF', reportTitle: 'تقرير طلبات Al Rifai Market', adminAccessDenied: 'هذا الحساب غير مصرح له بدخول لوحة المدير', newOrderReceived: 'طلب جديد وصل', viewOrder: 'عرض الطلب', liveMonitoring: 'مراقبة مباشرة', liveMonitoringPaused: 'المراقبة متوقفة', enableSound: 'تفعيل الصوت', soundEnabled: 'الصوت مفعل', exportCSV: 'تصدير Excel', searchOrders: 'ابحث برقم الطلب أو اسم العميل أو التليفون…', noSearchResults: 'لا توجد طلبات مطابقة للبحث.', hiddenFromCustomer: 'محذوف من سجل العميل', invoiceOpened: 'تم فتح الفاتورة في تبويب جديد — يمكنك طباعتها أو حفظها', popupBlocked: 'تعذر فتح تبويب المعاينة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى'
     },
     en: {
         home: 'Home', categories: 'Categories', search: 'Search', account: 'Account', more: 'Settings', cart: 'Cart', orders: 'Orders',
@@ -23,7 +23,7 @@ const TRANSLATIONS = {
         login: 'Login with Pi', register: 'Register', registerTitle: 'Create an Account', registerDesc: 'Create your profile to track orders and preferences', email: 'Email', password: 'Password', createAccount: 'Create Account', alreadyHaveAccount: 'Already have an account? Sign in', logout: 'Logout',
         terms: 'Terms of Use', privacy: 'Privacy Policy', about: 'About Us', support: 'Customer Support', country: 'Change Country', language: 'Language', adminDashboard: 'Admin Dashboard', continueShopping: 'Continue shopping →', searchResult: 'Search results for: ', noOrders: 'No active orders right now.',
         adminProducts: 'Manage Products', adminSecurity: 'Change Admin PIN', save: 'Save', cancel: 'Cancel', addNewProduct: 'Add New Product', editProduct: 'Edit Product', deleteProduct: 'Delete Product', deleteOrder: 'Delete Order', archiveOrder: 'Archive Order', productSaved: 'Product saved and updated immediately', productDeleted: 'Product deleted and list updated', orderDeleted: 'Order removed from history', imageRequired: 'Choose an image from your device first', pinUpdated: 'PIN updated successfully', wrongPin: 'Incorrect PIN',
-        egypt: 'Egypt', kuwait: 'Kuwait', uae: 'UAE', productImage: 'Product Image', imageUploadHint: 'Choose an image from your phone or computer', imagePreview: 'Image preview', saveProduct: 'Save Product', printOrder: 'Print Order', exportPDF: 'Export PDF Report', reportTitle: 'Al Rifai Market Orders Report', adminAccessDenied: 'This account is not authorized to access the admin dashboard', newOrderReceived: 'New order received', viewOrder: 'View order', liveMonitoring: 'Live monitoring', liveMonitoringPaused: 'Monitoring paused', enableSound: 'Enable sound', soundEnabled: 'Sound enabled', invoiceOpened: 'Invoice opened in a new tab — you can print or save it', popupBlocked: 'Could not open the preview tab. Allow pop-ups and try again'
+        egypt: 'Egypt', kuwait: 'Kuwait', uae: 'UAE', deliveryCountry: 'Delivery Country', outOfStock: 'Out of stock', stock: 'Stock', orderStatus: 'Order status', productImage: 'Product Image', imageUploadHint: 'Choose an image from your phone or computer', imagePreview: 'Image preview', saveProduct: 'Save Product', printOrder: 'Print Order', exportPDF: 'Export PDF Report', reportTitle: 'Al Rifai Market Orders Report', adminAccessDenied: 'This account is not authorized to access the admin dashboard', newOrderReceived: 'New order received', viewOrder: 'View order', liveMonitoring: 'Live monitoring', liveMonitoringPaused: 'Monitoring paused', enableSound: 'Enable sound', soundEnabled: 'Sound enabled', exportCSV: 'Export Excel', searchOrders: 'Search by order number, customer name or phone…', noSearchResults: 'No orders match your search.', hiddenFromCustomer: 'Deleted from customer history', invoiceOpened: 'Invoice opened in a new tab — you can print or save it', popupBlocked: 'Could not open the preview tab. Allow pop-ups and try again'
     }
 };
 
@@ -32,6 +32,100 @@ function esc(value) {
 }
 function jsArg(value) {
     return esc(String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+}
+
+
+// ---------- shop settings: delivery country, min order, stock, statuses ----------
+const COUNTRIES = [
+    { code: 'kuwait', ar: 'الكويت', en: 'Kuwait' },
+    { code: 'egypt', ar: 'مصر', en: 'Egypt' },
+    { code: 'saudi', ar: 'السعودية', en: 'Saudi Arabia' },
+    { code: 'uae', ar: 'الإمارات', en: 'UAE' },
+    { code: 'qatar', ar: 'قطر', en: 'Qatar' },
+    { code: 'bahrain', ar: 'البحرين', en: 'Bahrain' },
+    { code: 'oman', ar: 'عُمان', en: 'Oman' },
+    { code: 'jordan', ar: 'الأردن', en: 'Jordan' }
+];
+const DEFAULT_STOCK = 10;
+const ORDER_STATUSES = ['new', 'preparing', 'shipped', 'delivered', 'cancelled'];
+function normalizeCountry(value) {
+    const v = String(value ?? '').trim().toLowerCase();
+    const hit = COUNTRIES.find(c => c.code === v || c.ar === v || c.en.toLowerCase() === v);
+    return hit ? hit.code : '';
+}
+function countryName(code) {
+    const c = COUNTRIES.find(x => x.code === normalizeCountry(code));
+    return c ? c[currentLang === 'ar' ? 'ar' : 'en'] : String(code || '');
+}
+function normalizeShopSettings(input) {
+    const s = input && typeof input === 'object' ? input : {};
+    const min = Number(s.minOrder);
+    return {
+        deliveryCountry: normalizeCountry(s.deliveryCountry), // '' = not set by admin yet: no restriction
+        minOrder: Number.isFinite(min) && min > 0 ? Math.round(min * 100) / 100 : 0
+    };
+}
+function productStock(p) {
+    const n = Number(p?.stock);
+    return p && p.stock !== undefined && p.stock !== null && Number.isFinite(n) ? Math.max(0, Math.floor(n)) : DEFAULT_STOCK;
+}
+function normalizeProductsStock(list) {
+    return (Array.isArray(list) ? list : []).map(p => ({ ...p, stock: productStock(p) }));
+}
+function normalizeOrderStatus(status) {
+    const s = String(status || '').trim().toLowerCase();
+    if (ORDER_STATUSES.includes(s)) return s;
+    if (s === 'pending' || s === '') return 'new';
+    return 'new';
+}
+function orderStatusLabel(status) {
+    const labels = {
+        ar: { new: 'جديد', preparing: 'جاري التجهيز', shipped: 'تم الشحن', delivered: 'تم التوصيل', cancelled: 'ملغي' },
+        en: { new: 'New', preparing: 'Preparing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' }
+    };
+    return labels[currentLang === 'ar' ? 'ar' : 'en'][normalizeOrderStatus(status)];
+}
+function deliveryOnlyMessage() {
+    return currentLang === 'ar'
+        ? `التوصيل متاح في ${countryName(shopSettings.deliveryCountry)} فقط`
+        : `Delivery is available in ${countryName(shopSettings.deliveryCountry)} only`;
+}
+function cartTotalValue() {
+    return Math.round(cart.reduce((s, x) => s + Number(x.price || 0), 0) * 100) / 100;
+}
+function validateCheckoutRules(countryValue) {
+    if (shopSettings.deliveryCountry && normalizeCountry(countryValue) !== shopSettings.deliveryCountry) return deliveryOnlyMessage();
+    const total = cartTotalValue();
+    if (shopSettings.minOrder > 0 && total < shopSettings.minOrder) {
+        return currentLang === 'ar'
+            ? `الحد الأدنى لقيمة الطلب π ${shopSettings.minOrder.toFixed(2)}`
+            : `Minimum order value is π ${shopSettings.minOrder.toFixed(2)}`;
+    }
+    const counts = {};
+    for (const item of cart) counts[String(item.id)] = (counts[String(item.id)] || 0) + 1;
+    for (const [id, qty] of Object.entries(counts)) {
+        const p = PRODUCTS.find(x => String(x.id) === id);
+        if (!p || productStock(p) < qty) {
+            return currentLang === 'ar' ? 'نفدت الكمية من أحد المنتجات في السلة' : 'An item in your cart is out of stock';
+        }
+    }
+    return '';
+}
+function populateCheckoutCountries() {
+    const select = document.getElementById('shipCountry');
+    if (!select) return;
+    const previous = select.value || shopSettings.deliveryCountry;
+    select.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c[currentLang === 'ar' ? 'ar' : 'en']}</option>`).join('');
+    select.value = normalizeCountry(previous) || shopSettings.deliveryCountry || COUNTRIES[0].code;
+    updateCheckoutCountryWarning();
+}
+function updateCheckoutCountryWarning() {
+    const select = document.getElementById('shipCountry');
+    const warning = document.getElementById('checkoutCountryWarning');
+    if (!select || !warning) return;
+    const wrong = Boolean(shopSettings.deliveryCountry) && normalizeCountry(select.value) !== shopSettings.deliveryCountry;
+    warning.textContent = wrong ? deliveryOnlyMessage() : '';
+    warning.classList.toggle('hidden', !wrong);
 }
 
 const DEFAULT_PRODUCTS = [
@@ -726,12 +820,16 @@ async function loadPublicCloudState() {
         cloudInitialized = true;
         cloudUpdatedAt = Number(snapshot.updatedAt || 0);
         if (Array.isArray(snapshot.products)) {
-            PRODUCTS = snapshot.products;
+            PRODUCTS = normalizeProductsStock(snapshot.products);
             writePersistentValue(PRODUCT_STORAGE_KEY, PRODUCTS);
         }
         if (snapshot.supportSettings) {
             supportSettings = { ...supportSettings, ...snapshot.supportSettings };
             writePersistentValue('alrifai_support_settings', supportSettings);
+        }
+        if (snapshot.shopSettings) {
+            shopSettings = normalizeShopSettings(snapshot.shopSettings);
+            writePersistentValue('alrifai_shop_settings', shopSettings);
         }
         return true;
     } catch (error) {
@@ -755,12 +853,16 @@ async function hydrateCloudState() {
         cloudInitialized = snapshot.initialized === true;
         cloudUpdatedAt = Number(snapshot.updatedAt || 0);
         if (snapshot.initialized && Array.isArray(snapshot.products)) {
-            PRODUCTS = snapshot.products;
+            PRODUCTS = normalizeProductsStock(snapshot.products);
             writePersistentValue(PRODUCT_STORAGE_KEY, PRODUCTS);
         }
         if (snapshot.initialized && snapshot.supportSettings) {
             supportSettings = { ...supportSettings, ...snapshot.supportSettings };
             writePersistentValue('alrifai_support_settings', supportSettings);
+        }
+        if (snapshot.initialized && snapshot.shopSettings) {
+            shopSettings = normalizeShopSettings(snapshot.shopSettings);
+            writePersistentValue('alrifai_shop_settings', shopSettings);
         }
         if (snapshot.isAdmin) {
             if (snapshot.initialized && Array.isArray(snapshot.orders)) orders = snapshot.orders;
@@ -801,7 +903,7 @@ async function syncAdminStateToCloud(showResult = false) {
         const result = await cloudRequest('POST', {
             action: 'admin-state',
             baseUpdatedAt: cloudUpdatedAt,
-            state: { products: PRODUCTS, orders, archive, adminPin: adminPIN, supportSettings }
+            state: { products: PRODUCTS, orders, archive, adminPin: adminPIN, supportSettings, shopSettings }
         });
         const ok = result?.ok === true;
         if (ok) {
@@ -814,6 +916,7 @@ async function syncAdminStateToCloud(showResult = false) {
             writePersistentValue(PRODUCT_STORAGE_KEY, PRODUCTS);
             writePersistentValue('alrifai_admin_pin', adminPIN);
             writePersistentValue('alrifai_support_settings', supportSettings);
+            writePersistentValue('alrifai_shop_settings', shopSettings);
         }
         window.__alrifaiCloudStatus = { ok, at: Date.now(), error: null };
         if (showResult) showToast(ok ? (currentLang === 'ar' ? 'تم الحفظ على الخادم' : 'Saved to server') : (currentLang === 'ar' ? 'لم يؤكد الخادم الحفظ' : 'Server did not confirm the save'));
@@ -842,7 +945,7 @@ async function syncOrderToCloud(order) {
 }
 async function hydratePersistentState() {
     persistenceDB = await openPersistenceDB();
-    const keys = [PRODUCT_STORAGE_KEY, 'alrifai_profile', 'alrifai_orders', 'alrifai_archive', 'alrifai_admin_pin', 'alrifai_next_order_number_v1', 'alrifai_support_settings', 'alrifai_lang', 'alrifai_country'];
+    const keys = [PRODUCT_STORAGE_KEY, 'alrifai_profile', 'alrifai_orders', 'alrifai_archive', 'alrifai_admin_pin', 'alrifai_next_order_number_v1', 'alrifai_support_settings', 'alrifai_shop_settings', 'alrifai_lang', 'alrifai_country'];
     const values = {};
     const localKeys = new Set();
     try {
@@ -858,6 +961,7 @@ async function hydratePersistentState() {
         alrifai_admin_pin: safeTextRead('alrifai_admin_pin', '1234'),
         alrifai_next_order_number_v1: safeTextRead('alrifai_next_order_number_v1', '1'),
         alrifai_support_settings: safeJsonRead('alrifai_support_settings', { email: 'Alrifaiweb3@gmail.com', phone: '' }),
+        alrifai_shop_settings: safeJsonRead('alrifai_shop_settings', null),
         alrifai_lang: safeTextRead('alrifai_lang', 'ar'),
         alrifai_country: safeTextRead('alrifai_country', 'egypt')
     };
@@ -883,7 +987,7 @@ async function hydratePersistentState() {
         }
     }
     requestDurableStorage();
-    if (values[PRODUCT_STORAGE_KEY]) PRODUCTS = values[PRODUCT_STORAGE_KEY];
+    if (values[PRODUCT_STORAGE_KEY]) PRODUCTS = normalizeProductsStock(values[PRODUCT_STORAGE_KEY]);
     // A cached profile is only display data, not a valid Pi session. Require
     // an explicit Pi login after every fresh launch so browsing stays public.
     user = null;
@@ -893,11 +997,12 @@ async function hydratePersistentState() {
     if (values.alrifai_lang) currentLang = values.alrifai_lang;
     if (values.alrifai_country) currentCountry = values.alrifai_country;
     if (values.alrifai_support_settings) supportSettings = { ...supportSettings, ...values.alrifai_support_settings };
+    if (values.alrifai_shop_settings) shopSettings = normalizeShopSettings(values.alrifai_shop_settings);
     persistenceReady = true;
     normalizeOrderNumbers();
 }
 
-let PRODUCTS = safeJsonRead(PRODUCT_STORAGE_KEY, null) || DEFAULT_PRODUCTS;
+let PRODUCTS = normalizeProductsStock(safeJsonRead(PRODUCT_STORAGE_KEY, null) || DEFAULT_PRODUCTS);
 let cart = [];
 let user = safeJsonRead('alrifai_profile', null);
 let piAccessToken = '';
@@ -909,6 +1014,7 @@ let orders = safeJsonRead('alrifai_orders', []);
 let archive = safeJsonRead('alrifai_archive', []);
 let adminPIN = safeTextRead('alrifai_admin_pin', '1234');
 let supportSettings = safeJsonRead('alrifai_support_settings', { email: 'Alrifaiweb3@gmail.com', phone: '' });
+let shopSettings = normalizeShopSettings(safeJsonRead('alrifai_shop_settings', null));
 let isAdminAuthenticated = false;
 const ADMIN_PI_USERNAME = 'Ahmedzah71';
 const ORDER_NUMBER_STORAGE_KEY = 'alrifai_next_order_number_v1';
@@ -1278,6 +1384,7 @@ function updateUI() {
     document.getElementById('headerLang').innerText = currentLang.toUpperCase();
     
     renderCurrentView();
+    populateCheckoutCountries();
     updateCartUI();
     updateLiveMonitoringControl();
 }
@@ -1304,6 +1411,7 @@ function renderCurrentView() {
                     ${user ? `<button class="btn-home-login" onclick="showTab('account')">${currentLang === 'ar' ? 'حسابي' : 'My account'}: ${esc(user.username || '')}</button>` : `<button class="btn-home-login" onclick="authenticate()">${TRANSLATIONS[currentLang].login} π</button>`}
                     </div>
                 </section>
+                ${shopSettings.deliveryCountry ? `<div style="margin:12px 16px;padding:10px 14px;background:var(--brand-primary);color:#fff;border-radius:12px;font-size:14px;font-weight:700;text-align:center;">${currentLang === 'ar' ? `التوصيل داخل ${countryName(shopSettings.deliveryCountry)} فقط` : `Delivery within ${countryName(shopSettings.deliveryCountry)} only`}</div>` : ''}
                 <div style="margin:12px 16px;padding:10px 14px;border:1px dashed var(--brand-primary);border-radius:12px;font-size:13px;line-height:1.7;text-align:center;">${currentLang === 'ar' ? 'تسوق منتجات مختارة وادفع بأمان عبر Pi Network.' : 'Shop selected products and pay securely with Pi Network.'}</div>
                 
                 <h4 class="section-title">${TRANSLATIONS[currentLang].topRated}</h4>
@@ -1386,7 +1494,7 @@ function renderCategoryProducts(catId) {
                     <img src="${esc(p.img)}" class="admin-p-img" loading="lazy" onerror="this.onerror=null;this.src='img/products/${Number(p.id)||1}.svg'" alt="${esc(currentLang === 'ar' ? p.name_ar : p.name_en)}">
                     <div class="admin-p-info">
                         <h4>${esc(currentLang === 'ar' ? p.name_ar : p.name_en)}</h4>
-                        <p>π ${Number(p.price).toFixed(2)}</p>
+                        <p>π ${Number(p.price).toFixed(2)}${productStock(p) <= 0 ? ` • <span style="color:var(--danger);font-weight:800;">${TRANSLATIONS[currentLang].outOfStock}</span>` : ''}</p>
                         <small style="color:#888;">${esc(currentLang === 'ar' ? p.desc_ar : p.desc_en)}</small>
                     </div>
                 </div>
@@ -1402,6 +1510,7 @@ function renderProductCard(p) {
             <div class="p-img-box"><img src="${esc(p.img)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='img/products/${Number(p.id)||1}.svg'"></div>
             <h4 class="p-name">${esc(name)}</h4>
             <div class="p-price">π ${Number(p.price).toFixed(2)}</div>
+            ${productStock(p) <= 0 ? `<div style="color:var(--danger);font-weight:800;font-size:13px;">${TRANSLATIONS[currentLang].outOfStock}</div>` : ''}
         </div>
     `;
 }
@@ -1416,7 +1525,9 @@ function showProductDetails(id) {
         <img src="${esc(p.img)}" onerror="this.onerror=null;this.src='img/products/${Number(p.id)||1}.svg'" style="width:100%; border-radius:20px; margin-bottom:20px; box-shadow: var(--shadow);">
         <div style="font-size:28px; font-weight:800; color:var(--brand-primary); margin-bottom:10px;">π ${Number(p.price).toFixed(2)}</div>
         <p style="margin-bottom:30px; color:#555; line-height: 1.8;">${esc(desc)}</p>
-        <button class="btn-main" onclick="addToCart('${jsArg(p.id)}'); closeAllSheets();">${TRANSLATIONS[currentLang].addToCart}</button>
+        ${productStock(p) <= 0
+            ? `<button class="btn-main" disabled style="opacity:.55;">${TRANSLATIONS[currentLang].outOfStock}</button>`
+            : `<button class="btn-main" onclick="addToCart('${jsArg(p.id)}'); closeAllSheets();">${TRANSLATIONS[currentLang].addToCart}</button>`}
     `;
     openSheet('productDetailSheet');
 }
@@ -1497,7 +1608,7 @@ function renderAccount(mode = 'login') {
 
 function renderOrders() {
     const main = document.getElementById('mainContent');
-    const visible = list => isAuthorizedAdminUser() ? list : list.filter(o => String(o.customerUsername || '').toLowerCase() === String(user?.username || '').toLowerCase());
+    const visible = list => list.filter(o => !o.hiddenForCustomer && (isAuthorizedAdminUser() || String(o.customerUsername || '').toLowerCase() === String(user?.username || '').toLowerCase()));
     const allOrders = [...visible(orders).map(o => ({ ...o, __archived: false })), ...visible(archive).map(o => ({ ...o, __archived: true }))];
     main.innerHTML = `
         <div class="section-title">${TRANSLATIONS[currentLang].orders}</div>
@@ -1660,9 +1771,9 @@ function switchAdminTab(tab, button = null) {
     const label = currentLang === 'ar';
     
     if (tab === 'orders') {
-        content.innerHTML = `<div class="admin-section-toolbar"><h3>${label ? 'طلبات العملاء النشطة' : 'Active Customer Orders'}</h3><div class="admin-section-actions"><button id="liveMonitorToggle" class="btn-live-monitor" type="button" onclick="toggleOrderMonitoring()" aria-pressed="false"><span class="live-monitor-dot" aria-hidden="true"></span><span data-live-monitor-label>${TRANSLATIONS[currentLang].liveMonitoring}</span></button><button id="enableSoundButton" class="btn-notification-sound" type="button" onclick="enableNotificationSound()" aria-pressed="false"><span aria-hidden="true">🔊</span><span data-sound-label>${TRANSLATIONS[currentLang].enableSound}</span></button><button class="btn-export-pdf" onclick="exportOrdersPDF('active')">📄 ${TRANSLATIONS[currentLang].exportPDF}</button></div></div>` + (orders.length === 0 ? `<p style="padding:40px; text-align:center; color:#888;">${TRANSLATIONS[currentLang].noOrders}</p>` : orders.map(o => renderAdminOrderCard(o)).join(''));
+        content.innerHTML = `<div class="admin-section-toolbar"><h3>${label ? 'طلبات العملاء النشطة' : 'Active Customer Orders'}</h3><div class="admin-section-actions"><button id="liveMonitorToggle" class="btn-live-monitor" type="button" onclick="toggleOrderMonitoring()" aria-pressed="false"><span class="live-monitor-dot" aria-hidden="true"></span><span data-live-monitor-label>${TRANSLATIONS[currentLang].liveMonitoring}</span></button><button id="enableSoundButton" class="btn-notification-sound" type="button" onclick="enableNotificationSound()" aria-pressed="false"><span aria-hidden="true">🔊</span><span data-sound-label>${TRANSLATIONS[currentLang].enableSound}</span></button><button class="btn-export-pdf" onclick="exportOrdersPDF('active')">📄 ${TRANSLATIONS[currentLang].exportPDF}</button><button class="btn-export-pdf" onclick="exportOrdersCSV('active')">📊 ${TRANSLATIONS[currentLang].exportCSV}</button></div></div><div class="form-group"><input type="search" value="${esc(adminOrderSearch.active)}" placeholder="${TRANSLATIONS[currentLang].searchOrders}" oninput="filterAdminOrders('active', this.value)"></div><div id="adminOrdersList">${renderAdminOrdersList('active')}</div>`;
     } else if (tab === 'archive') {
-        content.innerHTML = `<div class="admin-section-toolbar"><h3>${label ? 'أرشيف الطلبات' : 'Order Archive'}</h3><button class="btn-export-pdf" onclick="exportOrdersPDF('archive')">📄 ${TRANSLATIONS[currentLang].exportPDF}</button></div>` + (archive.length === 0 ? `<p style="padding:40px; text-align:center; color:#888;">${label ? 'لا توجد طلبات مؤرشفة.' : 'No archived orders.'}</p>` : archive.map(o => renderAdminOrderCard(o, true)).join(''));
+        content.innerHTML = `<div class="admin-section-toolbar"><h3>${label ? 'أرشيف الطلبات' : 'Order Archive'}</h3><div class="admin-section-actions"><button class="btn-export-pdf" onclick="exportOrdersPDF('archive')">📄 ${TRANSLATIONS[currentLang].exportPDF}</button><button class="btn-export-pdf" onclick="exportOrdersCSV('archive')">📊 ${TRANSLATIONS[currentLang].exportCSV}</button></div></div><div class="form-group"><input type="search" value="${esc(adminOrderSearch.archive)}" placeholder="${TRANSLATIONS[currentLang].searchOrders}" oninput="filterAdminOrders('archive', this.value)"></div><div id="adminOrdersList">${renderAdminOrdersList('archive')}</div>`;
     } else if (tab === 'products') {
         content.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px;">
@@ -1675,7 +1786,7 @@ function switchAdminTab(tab, button = null) {
                         <img src="${esc(p.img)}" class="admin-p-img" loading="lazy" onerror="this.onerror=null;this.src='img/products/${Number(p.id)||1}.svg'" alt="${esc(p.name_en)}">
                         <div class="admin-p-info">
                             <h4>${esc(currentLang === 'ar' ? p.name_ar : p.name_en)}</h4>
-                            <p>π ${Number(p.price).toFixed(2)} • <span style="font-size:10px; color:#999;">${esc(TRANSLATIONS[currentLang][p.cat] || p.cat)}</span></p>
+                            <p>π ${Number(p.price).toFixed(2)} • <span style="font-size:10px; color:#999;">${esc(TRANSLATIONS[currentLang][p.cat] || p.cat)}</span> • ${TRANSLATIONS[currentLang].stock}: ${productStock(p)}</p>
                         </div>
                         <div class="admin-p-actions">
                             <button class="btn-icon-admin btn-edit" onclick="openProductEditModal('${jsArg(p.id)}')">✏️</button>
@@ -1696,10 +1807,91 @@ function switchAdminTab(tab, button = null) {
             <div class="form-group"><label>${label ? 'البريد الإلكتروني' : 'Email'}</label><input type="email" id="supportEmail" value="${esc(supportSettings.email || '')}" placeholder="support@example.com"></div>
             <div class="form-group"><label>${label ? 'رقم الهاتف' : 'Phone number'}</label><input type="tel" id="supportPhone" value="${esc(supportSettings.phone || '')}" placeholder="+965..."></div>
             <button class="btn-main" onclick="saveSupportSettings()">${label ? 'حفظ بيانات الدعم' : 'Save Support Details'}</button>
+            <hr style="margin:28px 0;border:0;border-top:1px solid #eee;">
+            <h3>${label ? 'إعدادات التوصيل والطلب' : 'Delivery & Order Settings'}</h3>
+            <div class="form-group"><label>${label ? 'دولة التوصيل' : 'Delivery country'}</label>
+                <select id="shopDeliveryCountry"><option value=""${!shopSettings.deliveryCountry ? ' selected' : ''}>${label ? 'غير محددة — كل الدول' : 'Not set — all countries'}</option>${COUNTRIES.map(c => `<option value="${c.code}"${c.code === shopSettings.deliveryCountry ? ' selected' : ''}>${c[label ? 'ar' : 'en']}</option>`).join('')}</select>
+            </div>
+            <div class="form-group"><label>${label ? 'الحد الأدنى لقيمة الطلب π (0 = بدون حد)' : 'Minimum order value π (0 = off)'}</label><input type="number" id="shopMinOrder" step="0.01" min="0" value="${shopSettings.minOrder}"></div>
+            <button class="btn-main" onclick="saveShopSettings()">${label ? 'حفظ إعدادات التوصيل' : 'Save Delivery Settings'}</button>
         `;
     }
     updateAdminCounts();
     updateLiveMonitoringControl();
+}
+
+
+// ---- Admin order search + Excel (CSV) export ----
+const adminOrderSearch = { active: '', archive: '' };
+function normalizeSearchText(value) {
+    return String(value ?? '').toLowerCase()
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/\s+/g, ' ').trim();
+}
+function orderMatchesSearch(order, query) {
+    const q = normalizeSearchText(query);
+    if (!q) return true;
+    const haystack = normalizeSearchText([
+        formatOrderNumber(order), order.orderNumber, order.id,
+        order.shipping?.name, order.shipping?.phone, order.customerUsername
+    ].join(' '));
+    return q.split(' ').every(part => haystack.includes(part));
+}
+function filteredAdminOrders(scope) {
+    const list = scope === 'archive' ? archive : orders;
+    return list.filter(o => orderMatchesSearch(o, adminOrderSearch[scope]));
+}
+function renderAdminOrdersList(scope) {
+    const list = scope === 'archive' ? archive : orders;
+    if (list.length === 0) return `<p style="padding:40px; text-align:center; color:#888;">${scope === 'archive' ? (currentLang === 'ar' ? 'لا توجد طلبات مؤرشفة.' : 'No archived orders.') : TRANSLATIONS[currentLang].noOrders}</p>`;
+    const shown = filteredAdminOrders(scope);
+    if (shown.length === 0) return `<p style="padding:40px; text-align:center; color:#888;">${TRANSLATIONS[currentLang].noSearchResults}</p>`;
+    return shown.map(o => renderAdminOrderCard(o, scope === 'archive')).join('');
+}
+function filterAdminOrders(scope, value) {
+    adminOrderSearch[scope] = value;
+    const box = document.getElementById('adminOrdersList');
+    if (box) box.innerHTML = renderAdminOrdersList(scope);
+}
+function csvCell(value) {
+    let v = String(value ?? '');
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; // stop spreadsheet formula injection
+    return '"' + v.replace(/"/g, '""') + '"';
+}
+function buildOrdersCSV(list) {
+    const isArabic = currentLang === 'ar';
+    const head = isArabic
+        ? ['رقم الطلب', 'التاريخ', 'العميل', 'اسم المستخدم', 'الهاتف', 'العنوان', 'المدينة', 'الدولة', 'الحالة', 'المنتجات', 'الإجمالي π']
+        : ['Order #', 'Date', 'Customer', 'Username', 'Phone', 'Address', 'City', 'Country', 'Status', 'Items', 'Total π'];
+    const rows = list.map(o => {
+        const items = getOrderItems(o).map(i => `${isArabic ? i.name_ar : i.name_en} ×${i.quantity} @ π${Number(i.price || 0).toFixed(2)}`).join(' | ');
+        return [
+            formatOrderNumber(o),
+            new Date(o.timestamp).toLocaleString(isArabic ? 'ar' : 'en'),
+            o.shipping?.name || '', o.customerUsername || '', o.shipping?.phone || '',
+            o.shipping?.address || '', o.shipping?.city || '',
+            o.shipping?.country ? countryName(o.shipping.country) : '',
+            orderStatusLabel(o.status), items, Number(o.amount || 0).toFixed(2)
+        ].map(csvCell).join(',');
+    });
+    return '\uFEFF' + [head.map(csvCell).join(','), ...rows].join('\r\n');
+}
+function exportOrdersCSV(scope = 'active') {
+    if (!isAuthorizedAdminUser() || !isAdminAuthenticated) {
+        showToast(TRANSLATIONS[currentLang].adminAccessDenied);
+        return;
+    }
+    const list = filteredAdminOrders(scope);
+    const blob = new Blob([buildOrdersCSV(list)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `alrifai-market-orders-${scope}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast(currentLang === 'ar' ? `تم تصدير ${list.length} طلب لملف Excel` : `Exported ${list.length} orders to Excel file`);
 }
 
 function renderAdminOrderCard(o, isArchived = false, isUserView = false) {
@@ -1709,9 +1901,10 @@ function renderAdminOrderCard(o, isArchived = false, isUserView = false) {
         ? items.map(item => `<div class="order-item-row"><span>${esc(currentLang === 'ar' ? item.name_ar : item.name_en)}</span><span>${item.quantity} × π ${Number(item.price).toFixed(2)}</span></div>`).join('')
         : `<span style="color:#888;">${currentLang === 'ar' ? 'لا توجد تفاصيل منتجات محفوظة لهذا الطلب.' : 'No product details were saved for this order.'}</span>`;
     const printButton = `<button class="btn-print-order" onclick="printOrder('${jsArg(orderNumber)}')">🖨️ ${TRANSLATIONS[currentLang].printOrder}</button>`;
+    const deleteAdminButton = `<button class="btn-delete-order" onclick="deleteAdminOrder('${jsArg(orderNumber)}', ${isArchived ? 'true' : 'false'})">🗑️ ${TRANSLATIONS[currentLang].deleteOrder}</button>`;
     const actionMarkup = isUserView
-        ? `<button class="btn-delete-order" onclick="deleteUserOrder('${jsArg(orderNumber)}')">🗑️ ${TRANSLATIONS[currentLang].deleteOrder}</button>`
-        : `${printButton}${!isArchived ? `<button class="btn-main" style="padding:10px; font-size:13px;" onclick="archiveOrder('${jsArg(orderNumber)}')">${TRANSLATIONS[currentLang].archiveOrder}</button>` : `<button class="btn-delete-order" onclick="deleteArchivedOrder('${jsArg(orderNumber)}')">🗑️ ${TRANSLATIONS[currentLang].deleteOrder}</button>`}`;
+        ? `${printButton}<button class="btn-delete-order" onclick="deleteUserOrder('${jsArg(orderNumber)}')">🗑️ ${TRANSLATIONS[currentLang].deleteOrder}</button>`
+        : `${printButton}${!isArchived ? `<button class="btn-main" style="padding:10px; font-size:13px;" onclick="archiveOrder('${jsArg(orderNumber)}')">${TRANSLATIONS[currentLang].archiveOrder}</button>` : ''}${deleteAdminButton}`;
     return `
             <div id="admin-order-${esc(orderNumber)}" class="admin-order-card">
             <div class="admin-order-header">
@@ -1720,13 +1913,18 @@ function renderAdminOrderCard(o, isArchived = false, isUserView = false) {
             </div>
             <div class="admin-order-body">
                 <strong>${currentLang === 'ar' ? 'العميل:' : 'Customer:'}</strong> ${esc(o.shipping?.name || '—')} (${esc(o.shipping?.phone || '—')})<br>
-                <strong>${currentLang === 'ar' ? 'العنوان:' : 'Address:'}</strong> ${esc(o.shipping?.address || '—')}, ${esc(o.shipping?.city || '—')}<br>
+                <strong>${currentLang === 'ar' ? 'العنوان:' : 'Address:'}</strong> ${esc(o.shipping?.address || '—')}, ${esc(o.shipping?.city || '—')}${o.shipping?.country ? `, ${esc(countryName(o.shipping.country))}` : ''}<br>
+                <strong>${TRANSLATIONS[currentLang].orderStatus}:</strong> <span style="font-weight:800;color:var(--brand-primary);">${esc(orderStatusLabel(o.status))}</span>${!isUserView && o.hiddenForCustomer ? ` <span style="font-size:11px;color:#b00020;font-weight:800;">(${TRANSLATIONS[currentLang].hiddenFromCustomer})</span>` : ''}<br>
                 <strong>${currentLang === 'ar' ? 'الإجمالي:' : 'Total Amount:'}</strong> <span style="color:var(--brand-primary); font-weight:800;">π ${Number(o.amount || 0).toFixed(2)}</span>
                 <div class="admin-order-items">
                     <strong>${currentLang === 'ar' ? 'المنتجات:' : 'Products:'}</strong>
                     ${itemsMarkup}
                 </div>
             </div>
+            ${isUserView ? '' : `<div class="form-group" style="margin-top:10px;"><label>${TRANSLATIONS[currentLang].orderStatus}</label>
+                <select onchange="updateOrderStatus('${jsArg(orderNumber)}', this.value, ${isArchived ? 'true' : 'false'})">
+                    ${ORDER_STATUSES.map(st => `<option value="${st}"${st === normalizeOrderStatus(o.status) ? ' selected' : ''}>${orderStatusLabel(st)}</option>`).join('')}
+                </select></div>`}
             <div class="order-action-row">${actionMarkup}</div>
         </div>
     `;
@@ -1737,11 +1935,12 @@ function escapePrintText(value) {
 }
 
 function printOrder(orderNumber) {
-    if (!isAuthorizedAdminUser() || !isAdminAuthenticated) {
+    const order = [...orders, ...archive].find(item => String(formatOrderNumber(item)) === String(orderNumber));
+    const isOwner = order && user?.username && String(order.customerUsername || '').toLowerCase() === String(user.username).toLowerCase();
+    if (!((isAuthorizedAdminUser() && isAdminAuthenticated) || isOwner)) {
         showToast(TRANSLATIONS[currentLang].adminAccessDenied);
         return;
     }
-    const order = [...orders, ...archive].find(item => String(formatOrderNumber(item)) === String(orderNumber));
     if (!order) {
         showToast(currentLang === 'ar' ? 'لم يتم العثور على الطلب' : 'Order not found');
         return;
@@ -1811,7 +2010,8 @@ function printOrder(orderNumber) {
                 <p><strong>${isArabic ? 'التاريخ:' : 'Date:'}</strong> ${date}</p>
                 <p><strong>${isArabic ? 'العميل:' : 'Customer:'}</strong> ${customer}</p>
                 <p><strong>${isArabic ? 'الهاتف:' : 'Phone:'}</strong> ${phone}</p>
-                <p><strong>${isArabic ? 'العنوان:' : 'Address:'}</strong> ${address}, ${city}</p>
+                <p><strong>${isArabic ? 'العنوان:' : 'Address:'}</strong> ${address}, ${city}${order.shipping?.country ? `, ${escapePrintText(countryName(order.shipping.country))}` : ''}</p>
+                <p><strong>${isArabic ? 'حالة الطلب:' : 'Order status:'}</strong> ${escapePrintText(orderStatusLabel(order.status))}</p>
             </div>
             <h2>${isArabic ? 'تفاصيل المنتجات' : 'Product Details'}</h2>
             <table class="invoice-table">
@@ -1996,6 +2196,25 @@ function updateAdminCounts() {
     if (prod) prod.innerText = PRODUCTS.length;
 }
 
+async function updateOrderStatus(orderNumber, status, isArchived = false) {
+    if (!ORDER_STATUSES.includes(status)) return;
+    const list = isArchived ? archive : orders;
+    const target = list.find(o => String(formatOrderNumber(o)) === String(orderNumber));
+    if (!target) return;
+    const prevStatus = target.status;
+    target.status = status;
+    persistOrders();
+    const saved = await syncAdminStateToCloud(false);
+    if (!saved) {
+        target.status = prevStatus;
+        persistOrders();
+        showToast(currentLang === 'ar' ? 'فشل حفظ حالة الطلب على الخادم' : 'Could not save order status on the server');
+        switchAdminTab(isArchived ? 'archive' : 'orders');
+        return;
+    }
+    showToast(currentLang === 'ar' ? 'تم تحديث حالة الطلب' : 'Order status updated');
+}
+
 async function archiveOrder(id) {
     const idx = orders.findIndex(o => String(formatOrderNumber(o)) === String(id));
     if (idx === -1) return;
@@ -2013,40 +2232,42 @@ async function archiveOrder(id) {
     showToast(currentLang === 'ar' ? 'تم نقل الطلب إلى الأرشيف' : 'Order moved to archive');
 }
 
-async function deleteArchivedOrder(orderNumber) {
-    if (!confirm(currentLang === 'ar' ? 'هل تريد حذف هذا الطلب نهائياً من الأرشيف؟' : 'Delete this order permanently from the archive?')) return;
-    const prevArchive = archive;
-    archive = archive.filter(order => String(formatOrderNumber(order)) !== String(orderNumber));
-    if (archive.length === prevArchive.length) return;
+async function deleteAdminOrder(orderNumber, isArchived = false) {
+    if (!confirm(currentLang === 'ar' ? 'هل تريد حذف هذا الطلب نهائياً؟' : 'Delete this order permanently?')) return;
+    const prevOrders = orders, prevArchive = archive;
+    if (isArchived) archive = archive.filter(order => String(formatOrderNumber(order)) !== String(orderNumber));
+    else orders = orders.filter(order => String(formatOrderNumber(order)) !== String(orderNumber));
+    if (orders.length === prevOrders.length && archive.length === prevArchive.length) return;
     persistOrders();
     const saved = await syncAdminStateToCloud(false);
     if (!saved) {
-        archive = prevArchive; persistOrders();
+        orders = prevOrders; archive = prevArchive; persistOrders();
         showToast(currentLang === 'ar' ? 'فشل الحفظ على الخادم؛ لم يتم حذف الطلب' : 'Server save failed; order not deleted');
         return;
     }
-    switchAdminTab('archive');
+    switchAdminTab(isArchived ? 'archive' : 'orders');
     showToast(TRANSLATIONS[currentLang].orderDeleted);
 }
+async function deleteArchivedOrder(orderNumber) { return deleteAdminOrder(orderNumber, true); }
 
 async function deleteUserOrder(orderNumber) {
+    // Labelled "delete" for the customer, but only hides the order from
+    // their history — the admin record stays complete.
     if (!confirm(currentLang === 'ar' ? 'هل تريد حذف هذا الطلب من سجل طلباتك؟' : 'Delete this order from your order history?')) return;
     const target = [...orders, ...archive].find(o => String(formatOrderNumber(o)) === String(orderNumber));
-    const prevOrders = orders, prevArchive = archive;
-    orders = orders.filter(order => String(formatOrderNumber(order)) !== String(orderNumber));
-    archive = archive.filter(order => String(formatOrderNumber(order)) !== String(orderNumber));
-    if (orders.length === prevOrders.length && archive.length === prevArchive.length) return;
+    if (!target || target.hiddenForCustomer) return;
+    target.hiddenForCustomer = true;
     persistOrders();
     let saved = true;
     if (piAccessToken) {
         try {
-            const result = await cloudRequest('POST', { action: 'delete-order', orderNumber: String(orderNumber), paymentId: target?.paymentId || null });
+            const result = await cloudRequest('POST', { action: 'hide-order', orderNumber: String(orderNumber), paymentId: target.paymentId || null });
             saved = result?.ok === true;
             if (result?.updatedAt) cloudUpdatedAt = Number(result.updatedAt);
         } catch (error) { saved = false; }
     }
     if (!saved) {
-        orders = prevOrders; archive = prevArchive; persistOrders();
+        target.hiddenForCustomer = false; persistOrders();
         showToast(currentLang === 'ar' ? 'فشل الحفظ على الخادم؛ لم يتم حذف الطلب' : 'Server save failed; order not deleted');
         return;
     }
@@ -2108,6 +2329,22 @@ async function saveSupportSettings() {
     showToast(currentLang === 'ar' ? 'تم حفظ بيانات خدمة العملاء' : 'Customer support details saved');
 }
 
+async function saveShopSettings() {
+    const prev = shopSettings;
+    shopSettings = normalizeShopSettings({
+        deliveryCountry: document.getElementById('shopDeliveryCountry')?.value,
+        minOrder: document.getElementById('shopMinOrder')?.value
+    });
+    const saved = await syncAdminStateToCloud(false);
+    if (!saved) {
+        shopSettings = prev;
+        showToast(currentLang === 'ar' ? 'فشل حفظ إعدادات التوصيل على الخادم؛ لم تتغير' : 'Could not save delivery settings on the server; unchanged');
+        return;
+    }
+    writePersistentValue('alrifai_shop_settings', shopSettings);
+    showToast(currentLang === 'ar' ? 'تم حفظ إعدادات التوصيل والطلب' : 'Delivery and order settings saved');
+}
+
 function openProductEditModal(id = null) {
     const modal = document.getElementById('productEditModal');
     const form = document.getElementById('productEditForm');
@@ -2125,6 +2362,7 @@ function openProductEditModal(id = null) {
         document.getElementById('editProductNameAr').value = p.name_ar;
         document.getElementById('editProductNameEn').value = p.name_en;
         document.getElementById('editProductPrice').value = p.price;
+        document.getElementById('editProductStock').value = productStock(p);
         document.getElementById('editProductImg').value = p.img || '';
         document.getElementById('editProductDescAr').value = p.desc_ar || '';
         document.getElementById('editProductDescEn').value = p.desc_en || '';
@@ -2133,6 +2371,7 @@ function openProductEditModal(id = null) {
         document.getElementById('editModalTitle').innerText = TRANSLATIONS[currentLang].addNewProduct;
         form.reset();
         document.getElementById('editProductId').value = '';
+        document.getElementById('editProductStock').value = DEFAULT_STOCK;
         document.getElementById('editProductImg').value = '';
         setProductImagePreview('');
     }
@@ -2208,7 +2447,9 @@ async function saveProduct(e) {
         showToast(currentLang === 'ar' ? 'أدخل سعراً صحيحاً للمنتج' : 'Enter a valid product price');
         return;
     }
+    const stockInput = parseInt(document.getElementById('editProductStock')?.value, 10);
     const pData = {
+        stock: Number.isFinite(stockInput) ? Math.max(0, stockInput) : DEFAULT_STOCK,
         cat: document.getElementById('editProductCat').value,
         name_ar: nameAr,
         name_en: nameEn,
@@ -2314,8 +2555,11 @@ async function handleCheckout(e) {
         name: document.getElementById('shipName').value.trim(),
         phone: document.getElementById('shipPhone').value.trim(),
         address: document.getElementById('shipAddress').value.trim(),
-        city: document.getElementById('shipCity').value.trim()
+        city: document.getElementById('shipCity').value.trim(),
+        country: normalizeCountry(document.getElementById('shipCountry')?.value) || ''
     };
+    const ruleError = validateCheckoutRules(shipData.country);
+    if (ruleError) { updateCheckoutCountryWarning(); showToast(ruleError); return; }
     if (!shipData.name || !shipData.phone || !shipData.address || !shipData.city) {
         showToast(currentLang === 'ar' ? 'أكمل بيانات التوصيل' : 'Complete the shipping details');
         return;
@@ -2332,8 +2576,13 @@ async function handleCheckout(e) {
             onReadyForServerApproval: (id) => fetch('/api/approve', { method: 'POST', body: JSON.stringify({ paymentId: id }) }),
             onReadyForServerCompletion: (id, txid) => {
                 const orderNumber = getNextOrderNumber();
-                const newOrder = { id: orderNumber, orderNumber, paymentId: id, amount: total, shipping: shipData, items: orderItems, timestamp: Date.now(), status: 'pending', customerUsername: user?.username || '' };
+                const newOrder = { id: orderNumber, orderNumber, paymentId: id, amount: total, shipping: shipData, items: orderItems, timestamp: Date.now(), status: 'new', customerUsername: user?.username || '' };
                 orders.unshift(newOrder);
+                for (const item of orderItems) {
+                    const prod = PRODUCTS.find(x => String(x.id) === String(item.id));
+                    if (prod) prod.stock = Math.max(0, productStock(prod) - 1);
+                }
+                writePersistentValue(PRODUCT_STORAGE_KEY, PRODUCTS);
                 persistOrders();
                 syncOrderToCloud(newOrder).then(saved => {
                     if (!saved) showToast(currentLang === 'ar' ? 'تم الدفع، لكن تعذر حفظ الطلب على الخادم — تواصل مع الدعم' : 'Payment done, but the order could not be saved on the server — contact support');
@@ -2394,9 +2643,17 @@ function openCheckout() {
         showToast(currentLang === 'ar' ? 'سجّل الدخول عبر Pi لإتمام الشراء' : 'Sign in with Pi to complete your purchase');
         return;
     }
+    populateCheckoutCountries();
     openSheet('checkoutSheet');
 }
-function addToCart(id) { const p = PRODUCTS.find(x => x.id == id); if (!p) return; cart.push(p); updateCartUI(); showToast(currentLang==='ar'?`تمت إضافة ${p.name_ar}`:`Added ${p.name_en}`); }
+function addToCart(id) {
+    const p = PRODUCTS.find(x => x.id == id);
+    if (!p) return;
+    const inCart = cart.filter(x => String(x.id) === String(p.id)).length;
+    if (productStock(p) <= inCart) { showToast(TRANSLATIONS[currentLang].outOfStock); return; }
+    cart.push(p); updateCartUI();
+    showToast(currentLang==='ar'?`تمت إضافة ${p.name_ar}`:`Added ${p.name_en}`);
+}
 function updateCartUI() {
     const count = document.getElementById('cartCount');
     if (count) { count.innerText = cart.length; count.classList.toggle('hidden', cart.length === 0); }

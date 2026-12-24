@@ -97,6 +97,8 @@
             <div class="form-group"><label data-i18n="phone">Phone Number</label><input type="tel" id="shipPhone" required></div>
             <div class="form-group"><label data-i18n="address">Address</label><textarea id="shipAddress" required></textarea></div>
             <div class="form-group"><label data-i18n="city">City</label><input type="text" id="shipCity" required></div>
+            <div class="form-group"><label data-i18n="deliveryCountry">Delivery Country</label><select id="shipCountry" required onchange="updateCheckoutCountryWarning()"></select></div>
+            <p id="checkoutCountryWarning" class="hidden" style="color:var(--danger);font-weight:800;text-align:center;margin:8px 0;"></p>
             <p style="font-size:13px;line-height:1.7;text-align:center;margin:8px 0;">نسخة تجريبية على Pi Testnet: الدفع بـ Test-Pi بدون قيمة حقيقية ولا يتم شحن أي منتج.<br>Pi Testnet demo: payment is in Test-Pi with no real value and no product is shipped.</p>
             <button type="submit" class="btn-main"><span data-i18n="confirmPayment">Confirm & Pay with</span> <span class="pi-sym">π</span></button>
         </form>
@@ -181,6 +183,7 @@
                     <div class="form-group"><label>Name (AR)</label><input type="text" id="editProductNameAr"></div>
                     <div class="form-group"><label>Name (EN)</label><input type="text" id="editProductNameEn"></div>
                     <div class="form-group"><label>Price (π)</label><input type="number" step="0.01" min="0.01" id="editProductPrice"></div>
+                    <div class="form-group"><label data-i18n="stock">Stock</label><input type="number" step="1" min="0" id="editProductStock" value="10"></div>
                     <div class="form-group image-upload-group">
                         <label data-i18n="productImage">Product Image</label>
                         <input type="hidden" id="editProductImg">

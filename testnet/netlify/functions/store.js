@@ -13,7 +13,8 @@
 //                           customer: public fields + their own orders.
 //   POST admin-state     -> admin only (Pi username == ADMIN_PI_USERNAME).
 //   POST order           -> any signed-in Pi user, appends/dedupes.
-//   POST delete-order    -> owner of the order, or admin.
+//   POST hide-order      -> owner hides order from own history (admin keeps it).
+//   POST delete-order    -> admin only, permanent.
 //
 // Limitation: read-modify-write on one record. At this shop's scale
 // (one admin, occasional orders) that is fine; simultaneous writes could
@@ -26,6 +27,39 @@ const STORE_NAME = 'al-rifai-market';
 const STATE_KEY = 'state';
 const MAX_STATE_BYTES = 4_500_000;
 const CATEGORIES = ['perfumes', 'electronics', 'phones', 'accessories', 'clothes'];
+const COUNTRIES = [
+  { code: 'kuwait', ar: 'الكويت', en: 'Kuwait' },
+  { code: 'egypt', ar: 'مصر', en: 'Egypt' },
+  { code: 'saudi', ar: 'السعودية', en: 'Saudi Arabia' },
+  { code: 'uae', ar: 'الإمارات', en: 'UAE' },
+  { code: 'qatar', ar: 'قطر', en: 'Qatar' },
+  { code: 'bahrain', ar: 'البحرين', en: 'Bahrain' },
+  { code: 'oman', ar: 'عُمان', en: 'Oman' },
+  { code: 'jordan', ar: 'الأردن', en: 'Jordan' }
+];
+const DEFAULT_STOCK = 10;
+const ORDER_STATUSES = ['new', 'preparing', 'shipped', 'delivered', 'cancelled'];
+function normalizeCountry(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  const hit = COUNTRIES.find(c => c.code === v || c.ar === v || c.en.toLowerCase() === v);
+  return hit ? hit.code : '';
+}
+function normalizeShopSettings(input) {
+  const s = input && typeof input === 'object' ? input : {};
+  const min = Number(s.minOrder);
+  return {
+    deliveryCountry: normalizeCountry(s.deliveryCountry), // '' = not set by admin yet: no restriction
+    minOrder: Number.isFinite(min) && min > 0 ? Math.round(min * 100) / 100 : 0
+  };
+}
+function productStock(p) {
+  const n = Number(p?.stock);
+  return p && p.stock !== undefined && p.stock !== null && Number.isFinite(n) ? Math.max(0, Math.floor(n)) : DEFAULT_STOCK;
+}
+function normalizeOrderStatus(status) {
+  const s = String(status || '').trim().toLowerCase();
+  return ORDER_STATUSES.includes(s) ? s : 'new';
+}
 
 function reply(statusCode, body) {
   return { statusCode, headers: JSON_HEADERS, body: JSON.stringify(body) };
@@ -65,6 +99,7 @@ function emptyState() {
     initialized: false,
     products: [],
     supportSettings: { email: '', phone: '' },
+    shopSettings: normalizeShopSettings(null),
     adminPin: '1234',
     orders: [],
     archive: [],
@@ -82,6 +117,7 @@ async function readState(store) {
       email: String(raw.supportSettings?.email || ''),
       phone: String(raw.supportSettings?.phone || '')
     },
+    shopSettings: normalizeShopSettings(raw.shopSettings),
     adminPin: String(raw.adminPin || '1234'),
     orders: Array.isArray(raw.orders) ? raw.orders : [],
     archive: Array.isArray(raw.archive) ? raw.archive : [],
@@ -134,7 +170,8 @@ function sanitizeProduct(product) {
     desc_ar: str(product.desc_ar, 2000),
     desc_en: str(product.desc_en, 2000),
     rating: Math.min(5, Math.max(0, num(product.rating, 4.7))),
-    reviews: Math.max(0, Math.floor(num(product.reviews, 0)))
+    reviews: Math.max(0, Math.floor(num(product.reviews, 0))),
+    stock: productStock(product)
   };
 }
 
@@ -165,12 +202,14 @@ function sanitizeOrder(order) {
       name: str(shipping.name, 200),
       phone: str(shipping.phone, 80),
       address: str(shipping.address, 500),
-      city: str(shipping.city, 200)
+      city: str(shipping.city, 200),
+      country: normalizeCountry(shipping.country)
     },
     items: (Array.isArray(order.items) ? order.items : []).slice(0, 100).map(sanitizeOrderItem).filter(Boolean),
     timestamp: num(order.timestamp, Date.now()) || Date.now(),
-    status: str(order.status || 'pending', 40),
-    customerUsername: str(order.customerUsername, 80)
+    status: normalizeOrderStatus(order.status),
+    customerUsername: str(order.customerUsername, 80),
+    hiddenForCustomer: order.hiddenForCustomer === true
   };
 }
 
@@ -191,7 +230,8 @@ function sanitizeAdminState(input) {
     orders: input.orders.map(sanitizeOrder).filter(Boolean),
     archive: input.archive.map(sanitizeOrder).filter(Boolean),
     adminPin,
-    supportSettings: { email, phone: str(support.phone, 80).trim() }
+    supportSettings: { email, phone: str(support.phone, 80).trim() },
+    shopSettings: normalizeShopSettings(input.shopSettings)
   };
 }
 
@@ -228,6 +268,7 @@ async function handler(event) {
           initialized: state.initialized,
           products: state.initialized ? state.products : [],
           supportSettings: state.supportSettings,
+          shopSettings: state.shopSettings,
           updatedAt: state.updatedAt
         });
       }
@@ -235,11 +276,12 @@ async function handler(event) {
         return reply(200, { ...state, isAdmin: true, username: user.username || null });
       }
       const username = String(user.username || '').toLowerCase();
-      const own = list => list.filter(o => String(o.customerUsername || '').toLowerCase() === username);
+      const own = list => list.filter(o => !o.hiddenForCustomer && String(o.customerUsername || '').toLowerCase() === username);
       return reply(200, {
         initialized: state.initialized,
         products: state.initialized ? state.products : [],
         supportSettings: state.supportSettings,
+        shopSettings: state.shopSettings,
         orders: own(state.orders),
         archive: own(state.archive),
         updatedAt: state.updatedAt,
@@ -263,11 +305,61 @@ async function handler(event) {
       if (!order) return reply(400, { error: 'Invalid order' });
       const key = orderKey(order);
       const exists = [...state.orders, ...state.archive].some(o => orderKey(o) === key);
-      if (!exists) state.orders.unshift(order);
+      if (!exists) {
+        // Delivery-country, minimum-order and stock rules are enforced
+        // here too, so bypassing the checkout screen cannot create an order.
+        if (state.shopSettings.deliveryCountry && order.shipping.country !== state.shopSettings.deliveryCountry) {
+          return reply(422, { error: 'delivery_country_not_supported', deliveryCountry: state.shopSettings.deliveryCountry });
+        }
+        const byId = new Map(state.products.map(p => [String(p.id), p]));
+        let computedTotal = 0;
+        const wanted = new Map();
+        for (const item of order.items) {
+          const prod = byId.get(String(item.id));
+          computedTotal += (prod ? Number(prod.price) : Number(item.price)) * item.quantity;
+          wanted.set(String(item.id), (wanted.get(String(item.id)) || 0) + item.quantity);
+        }
+        computedTotal = Math.round(computedTotal * 100) / 100;
+        if (state.shopSettings.minOrder > 0 && computedTotal < state.shopSettings.minOrder) {
+          return reply(422, { error: 'below_minimum_order', minOrder: state.shopSettings.minOrder });
+        }
+        if (state.initialized) {
+          for (const [id, qty] of wanted) {
+            const prod = byId.get(id);
+            if (!prod || productStock(prod) < qty) {
+              return reply(422, { error: 'out_of_stock', productId: id });
+            }
+          }
+          for (const [id, qty] of wanted) {
+            const prod = byId.get(id);
+            prod.stock = Math.max(0, productStock(prod) - qty);
+          }
+        }
+        state.orders.unshift(order);
+      }
       // Preserve initialized flag: a customer order must not mark the
       // catalogue as initialized before the admin's first save.
       await writeState(store, state);
       return reply(200, { ok: true, duplicate: exists, updatedAt: state.updatedAt });
+    }
+
+    if (body.action === 'hide-order') {
+      // Customer "deletes" from their own history: flag only, the admin
+      // record stays complete. Owner only.
+      const orderNumber = str(body.orderNumber, 64);
+      const paymentId = body.paymentId ? str(body.paymentId, 128) : '';
+      const username = String(user.username || '').toLowerCase();
+      let hidden = 0;
+      for (const list of [state.orders, state.archive]) {
+        for (const o of list) {
+          if ((String(o.orderNumber) === orderNumber || (paymentId && o.paymentId === paymentId)) &&
+              String(o.customerUsername || '').toLowerCase() === username) {
+            o.hiddenForCustomer = true; hidden++;
+          }
+        }
+      }
+      await writeState(store, state);
+      return reply(200, { ok: true, hidden, updatedAt: state.updatedAt });
     }
 
     if (body.action === 'delete-order') {
@@ -276,7 +368,7 @@ async function handler(event) {
       const username = String(user.username || '').toLowerCase();
       const removable = o =>
         (String(o.orderNumber) === orderNumber || (paymentId && o.paymentId === paymentId)) &&
-        (admin || String(o.customerUsername || '').toLowerCase() === username);
+        admin;
       const before = state.orders.length + state.archive.length;
       state.orders = state.orders.filter(o => !removable(o));
       state.archive = state.archive.filter(o => !removable(o));
@@ -304,6 +396,7 @@ async function handler(event) {
         initialized: true,
         products: clean.products,
         supportSettings: clean.supportSettings,
+        shopSettings: clean.shopSettings,
         adminPin: clean.adminPin,
         orders: [...newerServerOrders, ...clean.orders],
         archive: clean.archive,
