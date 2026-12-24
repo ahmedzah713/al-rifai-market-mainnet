@@ -1876,22 +1876,44 @@ function buildOrdersCSV(list) {
     });
     return '\uFEFF' + [head.map(csvCell).join(','), ...rows].join('\r\n');
 }
-function exportOrdersCSV(scope = 'active') {
+
+// Pi Browser print/export helpers: share first, copy fallback, always tell the user.
+async function copyTextFallback(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+}
+async function shareFileOrCopy(file, textFallback, title) {
+    // returns 'shared' | 'copied' | 'cancelled' | 'failed'
+    try {
+        if (navigator.share && file && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+            await navigator.share({ files: [file], title }); return 'shared';
+        }
+        if (navigator.share && textFallback) { await navigator.share({ title, text: textFallback }); return 'shared'; }
+    } catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; }
+    if (textFallback && await copyTextFallback(textFallback)) return 'copied';
+    return 'failed';
+}
+const shareExportFallback = shareFileOrCopy;
+async function exportOrdersCSV(scope = 'active') {
     if (!isAuthorizedAdminUser() || !isAdminAuthenticated) {
         showToast(TRANSLATIONS[currentLang].adminAccessDenied);
         return;
     }
     const list = filteredAdminOrders(scope);
-    const blob = new Blob([buildOrdersCSV(list)], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `alrifai-market-orders-${scope}-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    showToast(currentLang === 'ar' ? `تم تصدير ${list.length} طلب لملف Excel` : `Exported ${list.length} orders to Excel file`);
+    const csv = buildOrdersCSV(list);
+    const filename = `alrifai-market-orders-${scope}-${new Date().toISOString().slice(0, 10)}.csv`;
+    let file = null;
+    try { file = new File([csv], filename, { type: 'text/csv;charset=utf-8' }); } catch (e) {}
+    const result = await shareExportFallback(file, csv, filename);
+    if (result === 'shared') showToast(currentLang === 'ar' ? `تمت مشاركة ملف Excel (${list.length} طلب)` : `Excel file shared (${list.length} orders)`);
+    else if (result === 'copied') showToast(currentLang === 'ar' ? 'تم نسخ بيانات الطلبات — الصقها في Excel' : 'Orders data copied — paste it into Excel');
+    else if (result === 'cancelled') showToast(currentLang === 'ar' ? 'تم إلغاء التصدير' : 'Export cancelled');
+    else showToast(currentLang === 'ar' ? 'تعذر التصدير داخل Pi Browser — جرّب مرة أخرى' : 'Export failed inside Pi Browser — try again');
 }
 
 function renderAdminOrderCard(o, isArchived = false, isUserView = false) {
@@ -1998,6 +2020,8 @@ function printOrder(orderNumber) {
             <div class="invoice-preview-toolbar-actions">
                 <button class="invoice-print-button" type="button" data-invoice-action="print" onclick="return printInvoicePreview();">🖼️ ${isArabic ? 'عرض للطباعة' : 'View for Printing'}</button>
                 <button class="invoice-save-button" type="button" data-invoice-action="save" onclick="return saveInvoiceImage();">⬇️ ${isArabic ? 'حفظ الصورة' : 'Save Image'}</button>
+                <button class="invoice-save-button" type="button" data-invoice-action="share" onclick="return shareInvoice();">↗️ ${isArabic ? 'مشاركة' : 'Share'}</button>
+                <button class="invoice-save-button" type="button" data-invoice-action="copy" onclick="return copyInvoiceText();">📋 ${isArabic ? 'نسخ' : 'Copy'}</button>
                 <button class="invoice-close-button" type="button" data-invoice-action="close" onclick="return closeInvoicePreview();">✕ ${isArabic ? 'إغلاق' : 'Close'}</button>
             </div>
         </div>
@@ -2099,7 +2123,7 @@ async function showInvoiceAsImage() {
         imageOverlay.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
         const isArabic = currentLang === 'ar';
         const imageSrc = canvas.toDataURL('image/png');
-        imageOverlay.innerHTML = `<div class="invoice-image-preview-shell"><div class="invoice-image-preview-header"><strong>${isArabic ? 'فاتورة الطلب — صورة جاهزة' : 'Order Invoice — Ready Image'}</strong><button type="button" onclick="return closeInvoiceImagePreview();">✕</button></div><p class="invoice-image-instructions">${isArabic ? 'اضغط مطولاً على الصورة لحفظها أو مشاركتها للطباعة.' : 'Long-press the image to save it or share it for printing.'}</p><img class="invoice-image-preview" src="${imageSrc}" alt="${isArabic ? 'صورة فاتورة الطلب' : 'Order invoice image'}"><div class="invoice-image-actions"><button type="button" onclick="return downloadInvoiceImage();">⬇️ ${isArabic ? 'حفظ الصورة' : 'Save Image'}</button><button type="button" onclick="return closeInvoiceImagePreview();">${isArabic ? 'رجوع' : 'Back'}</button></div></div>`;
+        imageOverlay.innerHTML = `<div class="invoice-image-preview-shell"><div class="invoice-image-preview-header"><strong>${isArabic ? 'فاتورة الطلب — صورة جاهزة' : 'Order Invoice — Ready Image'}</strong><button type="button" onclick="return closeInvoiceImagePreview();">✕</button></div><p class="invoice-image-instructions">${isArabic ? 'اضغط مطولاً على الصورة لحفظها أو مشاركتها للطباعة.' : 'Long-press the image to save it or share it for printing.'}</p><img class="invoice-image-preview" src="${imageSrc}" alt="${isArabic ? 'صورة فاتورة الطلب' : 'Order invoice image'}"><div class="invoice-image-actions"><button type="button" onclick="return downloadInvoiceImage();">⬇️ ${isArabic ? 'حفظ الصورة' : 'Save Image'}</button><button type="button" onclick="return shareInvoice();">↗️ ${isArabic ? 'مشاركة' : 'Share'}</button><button type="button" onclick="return copyInvoiceText();">📋 ${isArabic ? 'نسخ' : 'Copy'}</button><button type="button" onclick="return closeInvoiceImagePreview();">${isArabic ? 'رجوع' : 'Back'}</button></div></div>`;
         document.body.appendChild(imageOverlay);
         showToast(isArabic ? 'ظهرت الفاتورة كصورة — اضغط مطولاً لحفظها أو طباعتها' : 'Invoice image is ready — long-press to save or print it');
     } catch (error) {
@@ -2111,6 +2135,31 @@ async function showInvoiceAsImage() {
             actionButton.textContent = oldLabel || (currentLang === 'ar' ? '🖼️ عرض للطباعة' : '🖼️ View for Printing');
         }
     }
+}
+
+
+async function copyInvoiceText() {
+    const content = getInvoicePreviewContent();
+    const text = content?.paper?.innerText || '';
+    const ok = text && await copyTextFallback(text);
+    showToast(ok ? (currentLang === 'ar' ? 'تم نسخ بيانات الفاتورة' : 'Invoice text copied')
+                 : (currentLang === 'ar' ? 'تعذر نسخ الفاتورة' : 'Could not copy the invoice'));
+    return ok;
+}
+async function shareInvoice() {
+    const content = getInvoicePreviewContent();
+    const text = content?.paper?.innerText || '';
+    let file = null;
+    try {
+        const canvas = await renderInvoiceImage();
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+        if (blob) file = new File([blob], getInvoiceImageFilename(), { type: 'image/png' });
+    } catch (e) {}
+    const result = await shareFileOrCopy(file, text, currentLang === 'ar' ? 'فاتورة الطلب' : 'Order Invoice');
+    if (result === 'shared') showToast(currentLang === 'ar' ? 'تمت مشاركة الفاتورة' : 'Invoice shared');
+    else if (result === 'copied') showToast(currentLang === 'ar' ? 'تم نسخ بيانات الفاتورة — الصقها في أي مكان' : 'Invoice text copied — paste it anywhere');
+    else if (result === 'cancelled') showToast(currentLang === 'ar' ? 'تم إلغاء المشاركة' : 'Share cancelled');
+    else showToast(currentLang === 'ar' ? 'تعذرت المشاركة — اضغط «عرض للطباعة» واضغط مطولاً على الصورة' : 'Sharing failed — tap View for Printing and long-press the image');
 }
 
 function printInvoicePreview() {
@@ -2140,6 +2189,8 @@ function closeInvoicePreview() {
 if (typeof window !== 'undefined') {
     window.printOrder = printOrder;
     window.printInvoicePreview = printInvoicePreview;
+    window.shareInvoice = shareInvoice;
+    window.copyInvoiceText = copyInvoiceText;
     window.saveInvoicePDF = saveInvoicePDF;
     window.closeInvoicePreview = closeInvoicePreview;
 }
